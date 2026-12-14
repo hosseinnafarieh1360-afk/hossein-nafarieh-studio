@@ -1265,6 +1265,24 @@ textarea {
   min-height: 190px;
 }
 
+.browser-viewport.is-live-preview {
+  padding: 0;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+  direction: ltr;
+  background: #ffffff;
+}
+
+.browser-viewport.is-live-preview iframe {
+  width: 200%;
+  height: 480px;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
 .mock-nav {
   display: flex;
   justify-content: space-between;
