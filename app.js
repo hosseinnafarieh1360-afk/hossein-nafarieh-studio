@@ -48,30 +48,54 @@
     });
   });
 
-  // 360 Tour interactive stage
-  const tourStage = document.getElementById("interactiveTourStage");
-  const tourRoomLabel = document.getElementById("tourRoomLabel");
-  const hotspots = Array.from(document.querySelectorAll(".tour-hotspot[data-tour-room]"));
+  // 360 Tour Pannellum viewer
+  const panoramaEl = document.getElementById("panoramaViewer");
+  const sceneButtons = Array.from(document.querySelectorAll(".tour-hotspot[data-scene]"));
 
-  if (tourStage) {
-    tourStage.addEventListener("pointermove", (event) => {
-      const rect = tourStage.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      tourStage.style.setProperty("--pan-x", `${x.toFixed(1)}%`);
-      tourStage.style.setProperty("--pan-y", `${y.toFixed(1)}%`);
-    });
-  }
-
-  hotspots.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      hotspots.forEach((h) => h.classList.remove("active"));
-      btn.classList.add("active");
-      if (tourRoomLabel) {
-        tourRoomLabel.textContent = `نمای فعال: ${btn.dataset.tourRoom}`;
+  if (panoramaEl && typeof window.pannellum !== "undefined") {
+    const viewer = window.pannellum.viewer("panoramaViewer", {
+      default: {
+        firstScene: "yard",
+        sceneFadeDuration: 700,
+        autoLoad: true
+      },
+      scenes: {
+        yard: {
+          title: "محوطه و استخر",
+          type: "equirectangular",
+          panorama: "assets/360/scene-1.jpg"
+        },
+        living: {
+          title: "سالن پذیرایی",
+          type: "equirectangular",
+          panorama: "assets/360/scene-2.jpg"
+        },
+        bedroom1: {
+          title: "اتاق خواب ۱",
+          type: "equirectangular",
+          panorama: "assets/360/scene-3.jpg"
+        },
+        bedroom2: {
+          title: "اتاق خواب ۲",
+          type: "equirectangular",
+          panorama: "assets/360/scene-4.jpg"
+        },
+        master: {
+          title: "مستر و سرویس",
+          type: "equirectangular",
+          panorama: "assets/360/scene-5.jpg"
+        }
       }
     });
-  });
+
+    sceneButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sceneButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        viewer.loadScene(btn.dataset.scene);
+      });
+    });
+  }
 
   // Native <dialog> preview modal
   const previewDialog = document.getElementById("previewDialog");
