@@ -1106,11 +1106,17 @@ textarea {
 .reel-slot {
   position: relative;
   aspect-ratio: 9 / 16;
-  max-height: 440px;
+  max-height: 480px;
   width: 100%;
   background: radial-gradient(circle at 50% 35%, #232838, #090b10 80%);
   display: grid;
   place-items: center;
+}
+
+.reel-slot iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .reel-overlay-top {
