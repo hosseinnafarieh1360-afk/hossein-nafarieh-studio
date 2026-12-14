@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
   <link rel="stylesheet" href="styles.css">
 
   <!-- Structured Data for Search Engines & AI Crawlers -->
@@ -627,57 +628,21 @@
             </div>
           </div>
 
-          <!-- Category C: 360 Virtual Tour (1 Large Interactive Area) -->
+          <!-- Category C: 360 Virtual Tour (Real Interactive Pannellum 360° Viewer) -->
           <div class="portfolio-group" data-category="tour360">
             <div class="group-heading">
-              <h3>پیش‌نمایش تور مجازی ۳۶۰ درجه تعاملی</h3>
-              <span class="group-count">۱ جایگاه تمام‌عرض تعاملی (Iframe Ready)</span>
+              <h3>تور مجازی ۳۶۰ درجه تعاملی باغ‌ویلا</h3>
+              <span class="group-count">۵ نمای ۳۶۰ درجه واقعی (با ماوس یا لمس بچرخانید)</span>
             </div>
 
-            <!-- REPLACE MEDIA: Replace .tour-stage contents with your Matterport / Kuula / Pannellum <iframe> -->
             <div class="tour-preview-box">
-              <div class="tour-stage" id="interactiveTourStage">
-                <div class="tour-panorama-bg" id="tourPanoramaBg" aria-hidden="true"></div>
-                <div class="tour-hud-top">
-                  <span class="tour-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9"/>
-                      <ellipse cx="12" cy="12" rx="9" ry="4"/>
-                    </svg>
-                    تور مجازی ۳۶۰° · نمونه پیش‌نمایش تعاملی
-                  </span>
-                  <span class="tour-hint">ماوس را حرکت دهید یا یکی از نقاط را انتخاب کنید</span>
-                </div>
-
-                <!-- Interactive Simulated Hotspots -->
-                <div class="tour-hotspots" role="group" aria-label="نقاط شبیه‌سازی شده در تور مجازی">
-                  <button type="button" class="tour-hotspot active" data-tour-room="نمای ورودی و محوطه استخر باغ‌ویلا">
-                    <span class="hs-ring"></span>
-                    <span>محوطه و استخر</span>
-                  </button>
-                  <button type="button" class="tour-hotspot" data-tour-room="سالن پذیرایی و نورگیری اصلی">
-                    <span class="hs-ring"></span>
-                    <span>سالن پذیرایی</span>
-                  </button>
-                  <button type="button" class="tour-hotspot" data-tour-room="تراس روباز و چشم‌انداز باغ">
-                    <span class="hs-ring"></span>
-                    <span>تراس و روف‌گاردن</span>
-                  </button>
-                </div>
-
-                <div class="tour-center-cta">
-                  <p class="tour-room-label" id="tourRoomLabel">نمای فعال: نمای ورودی و محوطه استخر باغ‌ویلا</p>
-                  <button
-                    type="button"
-                    class="btn btn-gold"
-                    data-preview-trigger
-                    data-preview-kind="tour360"
-                    data-preview-title="تور مجازی ۳۶۰ درجه — کادر نمایش تمام‌صفحه"
-                    data-preview-desc="این کادر دقیقاً نحوه باز شدن تور مجازی ۳۶۰ درجه (لینک یا iframe پانوراما) را برای بازدیدکننده شبیه‌سازی می‌کند."
-                  >
-                    <span>باز کردن کادر تور مجازی ۳۶۰°</span>
-                  </button>
-                </div>
+              <div id="panoramaViewer" class="panorama-viewer" aria-label="نمایشگر تعاملی تور مجازی ۳۶۰ درجه"></div>
+              <div class="tour-scenes-bar" role="group" aria-label="انتخاب فضای تور مجازی ۳۶۰ درجه">
+                <button type="button" class="tour-hotspot active" data-scene="yard">محوطه و استخر</button>
+                <button type="button" class="tour-hotspot" data-scene="living">سالن پذیرایی</button>
+                <button type="button" class="tour-hotspot" data-scene="bedroom1">اتاق خواب ۱</button>
+                <button type="button" class="tour-hotspot" data-scene="bedroom2">اتاق خواب ۲</button>
+                <button type="button" class="tour-hotspot" data-scene="master">مستر و سرویس</button>
               </div>
             </div>
           </div>
@@ -1136,6 +1101,7 @@
 
   <div class="toast" id="toastMessage" role="status" aria-live="polite" hidden></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
