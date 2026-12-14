@@ -57,7 +57,10 @@
       default: {
         firstScene: "yard",
         sceneFadeDuration: 700,
-        autoLoad: true
+        autoLoad: true,
+        hfov: 120,
+        maxHfov: 150,
+        minHfov: 50
       },
       scenes: {
         yard: {
