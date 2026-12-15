@@ -894,20 +894,18 @@ textarea {
 }
 
 .browser-viewport.is-live-preview {
-  padding: 0;
-  height: 240px;
-  overflow: hidden;
-  position: relative;
-  direction: ltr;
-  background: var(--color-ink);
+  padding: var(--space-md);
+  display: grid;
+  place-items: center;
+  background-color: var(--color-paper);
 }
 
 .browser-viewport.is-live-preview iframe {
-  width: 200%;
-  height: 480px;
-  border: 0;
-  transform: scale(0.5);
-  transform-origin: 0 0;
+  width: 240px;
+  height: 410px;
+  border: 2px solid var(--color-rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-3);
   pointer-events: none;
 }
 
@@ -1293,6 +1291,22 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.footer-social a {
+  color: var(--color-ink-2);
+  font-size: 0.82rem;
+}
+
+.footer-social a:hover {
+  color: var(--color-accent);
+}
+
 .footer-bottom {
   padding-top: var(--space-md);
   text-align: center;
@@ -1398,6 +1412,10 @@ textarea {
   }
   .menu-toggle {
     display: inline-flex;
+  }
+  .about-visual {
+    max-width: 360px;
+    margin-inline: auto;
   }
   .hero-grid,
   .about-grid,
