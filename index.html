@@ -548,7 +548,6 @@
             </div>
 
             <div class="coverflow-wrap" id="webCoverflow">
-              <button type="button" class="cf-arrow cf-prev" id="cfPrev" aria-label="سایت قبلی">‹</button>
               <div class="coverflow-stage">
                 <article class="cf-card" data-cf-index="0" data-cf-title="وب‌سایت دکتر امیر زرگر" data-cf-sub="پروفایل پزشکی و بهینه‌سازی سئو">
                   <iframe
@@ -652,7 +651,6 @@
                   ></button>
                 </article>
               </div>
-              <button type="button" class="cf-arrow cf-next" id="cfNext" aria-label="سایت بعدی">›</button>
 
               <div class="cf-caption">
                 <h4 id="cfTitle">وب‌سایت دکتر امیر زرگر</h4>
@@ -766,9 +764,55 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT SECTION -->
+    <!-- 6. CONSULTATION SECTION -->
+    <section class="section section-consult" id="consult" aria-labelledby="consult-heading">
+      <div class="container">
+        <aside class="consult-box consult-box-standalone" aria-labelledby="consult-heading">
+          <h3 id="consult-heading">درخواست مشاوره و برآورد پروژه</h3>
+
+          <form id="consultForm" class="consult-form">
+            <div class="field">
+              <label for="clientName">نام و نام خانوادگی</label>
+              <input type="text" id="clientName" name="clientName" placeholder="نام و نام خانوادگی" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="clientPhone">شماره تماس</label>
+              <input type="tel" id="clientPhone" name="clientPhone" dir="ltr" placeholder="09123456789" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="serviceType">نوع خدمت مورد نیاز</label>
+              <select id="serviceType" name="serviceType">
+                <option value="تصویربرداری و عکاسی املاک و باغ‌ویلا">تصویربرداری و عکاسی املاک و باغ‌ویلا</option>
+                <option value="تولید محتوای تخصصی اینستاگرام و ریلز">تولید محتوای تخصصی اینستاگرام و ریلز</option>
+                <option value="ساخت تور مجازی و عکاسی ۳۶۰ درجه">ساخت تور مجازی و عکاسی ۳۶۰ درجه</option>
+                <option value="سئوی محلی و ثبت کسب‌وکار در گوگل‌مپ">سئوی محلی و ثبت کسب‌وکار در گوگل‌مپ</option>
+                <option value="طراحی سایت شخصی، پروفایلی و شرکتی">طراحی سایت شخصی، پروفایلی و شرکتی</option>
+                <option value="تصویربرداری و عکاسی تبلیغاتی و صنعتی">تصویربرداری و عکاسی تبلیغاتی و صنعتی</option>
+                <option value="تدوین، اصلاح رنگ و ادیت حرفه‌ای ویدئو">تدوین، اصلاح رنگ و ادیت حرفه‌ای ویدئو</option>
+                <option value="مشاوره">مشاوره</option>
+                <option value="سایر موارد">سایر موارد</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="projectNote">توضیح کوتاه پروژه (اختیاری)</label>
+              <textarea id="projectNote" name="projectNote" rows="3" placeholder="توضیحات پروژه"></textarea>
+            </div>
+
+            <div class="consult-actions">
+              <button type="button" class="btn btn-gold" id="sendTelegramBtn">ارسال در تلگرام</button>
+              <button type="button" class="btn btn-outline" id="sendWhatsappBtn">ارسال در واتس‌اپ</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
     <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-grid">
+      <div class="container contact-single">
         <div class="contact-details">
           <span class="section-kicker">ارتباط مستقیم و ثبت سفارش</span>
           <h2 id="contact-heading" class="section-title">آماده شروع پروژه بعدی برند شما هستیم</h2>
@@ -872,47 +916,6 @@
             </a>
           </div>
         </div>
-
-        <aside class="consult-box" aria-labelledby="consult-heading">
-          <h3 id="consult-heading">درخواست مشاوره و برآورد پروژه</h3>
-
-          <form id="consultForm" class="consult-form">
-            <div class="field">
-              <label for="clientName">نام و نام خانوادگی</label>
-              <input type="text" id="clientName" name="clientName" placeholder="نام و نام خانوادگی" autocomplete="name">
-            </div>
-
-            <div class="field">
-              <label for="clientPhone">شماره تماس</label>
-              <input type="tel" id="clientPhone" name="clientPhone" dir="ltr" placeholder="09123456789" autocomplete="tel">
-            </div>
-
-            <div class="field">
-              <label for="serviceType">نوع خدمت مورد نیاز</label>
-              <select id="serviceType" name="serviceType">
-                <option value="تصویربرداری و عکاسی املاک و باغ‌ویلا">تصویربرداری و عکاسی املاک و باغ‌ویلا</option>
-                <option value="تولید محتوای تخصصی اینستاگرام و ریلز">تولید محتوای تخصصی اینستاگرام و ریلز</option>
-                <option value="ساخت تور مجازی و عکاسی ۳۶۰ درجه">ساخت تور مجازی و عکاسی ۳۶۰ درجه</option>
-                <option value="سئوی محلی و ثبت کسب‌وکار در گوگل‌مپ">سئوی محلی و ثبت کسب‌وکار در گوگل‌مپ</option>
-                <option value="طراحی سایت شخصی، پروفایلی و شرکتی">طراحی سایت شخصی، پروفایلی و شرکتی</option>
-                <option value="تصویربرداری و عکاسی تبلیغاتی و صنعتی">تصویربرداری و عکاسی تبلیغاتی و صنعتی</option>
-                <option value="تدوین، اصلاح رنگ و ادیت حرفه‌ای ویدئو">تدوین، اصلاح رنگ و ادیت حرفه‌ای ویدئو</option>
-                <option value="مشاوره">مشاوره</option>
-                <option value="سایر موارد">سایر موارد</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="projectNote">توضیح کوتاه پروژه (اختیاری)</label>
-              <textarea id="projectNote" name="projectNote" rows="3" placeholder="توضیحات پروژه"></textarea>
-            </div>
-
-            <div class="consult-actions">
-              <button type="button" class="btn btn-gold" id="sendTelegramBtn">ارسال در تلگرام</button>
-              <button type="button" class="btn btn-outline" id="sendWhatsappBtn">ارسال در واتس‌اپ</button>
-            </div>
-          </form>
-        </aside>
       </div>
     </section>
   </main>
