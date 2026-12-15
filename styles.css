@@ -574,12 +574,6 @@ textarea {
   min-width: 0;
 }
 
-.section-subtitle {
-  margin: 0;
-  color: var(--color-ink-2);
-  max-width: 62ch;
-}
-
 /* Services Asymmetric Bento Grid (12 Columns) */
 .services-grid {
   display: grid;
@@ -1090,6 +1084,7 @@ textarea {
 
 .about-text {
   margin: 0 auto var(--space-lg);
+}
 
 .portrait-frame {
   background-color: var(--color-paper-2);
