@@ -251,7 +251,7 @@
         clearTimeout(hoverTimer);
         hoverTimer = setTimeout(() => {
           if (i !== activeIdx) setCoverflow(i);
-        }, 160);
+        }, 320);
       });
       card.addEventListener("mouseleave", () => clearTimeout(hoverTimer));
       card.addEventListener("click", () => {
@@ -273,7 +273,7 @@
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
         const centerCard = cards[activeIdx];
         if (centerCard) {
-          centerCard.style.transform = `translateX(0px) scale(1) rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+          centerCard.style.transform = `translateX(0px) scale(1) rotateY(${(nx * 3.5).toFixed(2)}deg) rotateX(${(-ny * 2.5).toFixed(2)}deg)`;
         }
       });
       stage.addEventListener("pointerleave", () => {
