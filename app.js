@@ -152,6 +152,47 @@
     });
   });
 
+  // Drag-to-scroll for horizontal overlapping carousels (Reels & Websites)
+  document.querySelectorAll(".grid-reels, .grid-web-mobile").forEach((track) => {
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let dragged = false;
+
+    track.addEventListener("pointerdown", (e) => {
+      isDown = true;
+      dragged = false;
+      startX = e.clientX;
+      scrollStart = track.scrollLeft;
+      track.classList.add("is-dragging");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      track.scrollLeft = scrollStart - dx;
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove("is-dragging");
+    });
+
+    track.addEventListener(
+      "click",
+      (e) => {
+        if (dragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragged = false;
+        }
+      },
+      true
+    );
+  });
+
   // Live iframe modal (Instagram Reels & Websites) — locked backdrop until close button
   document.querySelectorAll("[data-modal-iframe]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
