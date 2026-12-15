@@ -193,6 +193,83 @@
     );
   });
 
+  // Coverflow 3D carousel for Websites
+  const cfWrap = document.getElementById("webCoverflow");
+  if (cfWrap) {
+    const cards = Array.from(cfWrap.querySelectorAll(".cf-card"));
+    const cfTitle = document.getElementById("cfTitle");
+    const cfSub = document.getElementById("cfSub");
+    const cfDots = document.getElementById("cfDots");
+    const cfPrev = document.getElementById("cfPrev");
+    const cfNext = document.getElementById("cfNext");
+    let activeIdx = 0;
+
+    if (cfDots) {
+      cards.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "cf-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `نمایش سایت ${idx + 1}`);
+        dot.addEventListener("click", () => setCoverflow(idx));
+        cfDots.appendChild(dot);
+      });
+    }
+
+    function setCoverflow(idx) {
+      activeIdx = (idx + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        let offset = i - activeIdx;
+        if (offset > cards.length / 2) offset -= cards.length;
+        if (offset < -cards.length / 2) offset += cards.length;
+
+        const abs = Math.abs(offset);
+        const scale = offset === 0 ? 1 : abs === 1 ? 0.84 : 0.7;
+        const tx = offset * 175;
+        const opacity = offset === 0 ? 1 : abs === 1 ? 0.78 : 0.48;
+        const z = 10 - abs;
+
+        card.style.transform = `translateX(${tx}px) scale(${scale})`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(z);
+        card.classList.toggle("is-center", offset === 0);
+
+        const trigger = card.querySelector(".reel-modal-trigger");
+        if (trigger) trigger.style.pointerEvents = offset === 0 ? "auto" : "none";
+      });
+
+      const activeCard = cards[activeIdx];
+      if (cfTitle) cfTitle.textContent = activeCard.dataset.cfTitle || "";
+      if (cfSub) cfSub.textContent = activeCard.dataset.cfSub || "";
+      if (cfDots) {
+        Array.from(cfDots.children).forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+      }
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        if (i !== activeIdx) setCoverflow(i);
+      });
+    });
+
+    if (cfPrev) cfPrev.addEventListener("click", () => setCoverflow(activeIdx - 1));
+    if (cfNext) cfNext.addEventListener("click", () => setCoverflow(activeIdx + 1));
+
+    let swipeStartX = 0;
+    const stage = cfWrap.querySelector(".coverflow-stage");
+    if (stage) {
+      stage.addEventListener("pointerdown", (e) => {
+        swipeStartX = e.clientX;
+      });
+      stage.addEventListener("pointerup", (e) => {
+        const dx = e.clientX - swipeStartX;
+        if (dx > 40) setCoverflow(activeIdx - 1);
+        else if (dx < -40) setCoverflow(activeIdx + 1);
+      });
+    }
+
+    setCoverflow(0);
+  }
+
   // Live iframe modal (Instagram Reels & Websites) — locked backdrop until close button
   document.querySelectorAll("[data-modal-iframe]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
