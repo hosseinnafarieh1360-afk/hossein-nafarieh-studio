@@ -912,14 +912,118 @@ textarea {
   font-weight: 600;
 }
 
-/* 4-Column Mobile Website Previews (9:16 edge-to-edge, no scrollbars) */
-.web-mobile-card {
+/* Coverflow 3D Carousel for Website Samples */
+.coverflow-wrap {
   position: relative;
+  padding-block: var(--space-md) var(--space-lg);
+}
+
+.coverflow-stage {
+  position: relative;
+  height: 440px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cf-card {
+  position: absolute;
+  width: 245px;
   aspect-ratio: 9 / 16;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-rule);
   background-color: var(--color-paper-3);
   overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.cf-card.is-center {
+  border-color: var(--color-accent);
+  box-shadow: 0 20px 44px oklch(15% 0.01 55 / 0.22);
+}
+
+.cf-card iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  scrollbar-width: none;
+}
+
+.cf-arrow {
+  position: absolute;
+  top: 205px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.cf-arrow:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-paper-3);
+}
+
+.cf-prev {
+  inset-inline-start: 12px;
+}
+
+.cf-next {
+  inset-inline-end: 12px;
+}
+
+.cf-caption {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.cf-caption h4 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.cf-caption p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.cf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+
+.cf-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-rule);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+.cf-dot.active {
+  background-color: var(--color-accent);
+  transform: scale(1.25);
 }
 
 .web-mobile-card iframe {
