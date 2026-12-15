@@ -66,29 +66,54 @@
         yard: {
           title: "محوطه و استخر",
           type: "equirectangular",
-          panorama: "assets/360/scene-1.jpg"
+          panorama: "assets/360/scene-1.jpg",
+          hotSpots: [
+            { pitch: -4, yaw: -115, type: "scene", text: "ورود به سالن پذیرایی", sceneId: "living" }
+          ]
         },
         living: {
           title: "سالن پذیرایی",
           type: "equirectangular",
-          panorama: "assets/360/scene-2.jpg"
+          panorama: "assets/360/scene-2.jpg",
+          hotSpots: [
+            { pitch: -5, yaw: 135, type: "scene", text: "خروج به محوطه و استخر", sceneId: "yard" },
+            { pitch: -4, yaw: 55, type: "scene", text: "ورود به اتاق خواب ۱", sceneId: "bedroom1" },
+            { pitch: -4, yaw: 18, type: "scene", text: "ورود به اتاق خواب ۲", sceneId: "bedroom2" }
+          ]
         },
         bedroom1: {
           title: "اتاق خواب ۱",
           type: "equirectangular",
-          panorama: "assets/360/scene-3.jpg"
+          panorama: "assets/360/scene-3.jpg",
+          hotSpots: [
+            { pitch: -5, yaw: 10, type: "scene", text: "بازگشت به سالن پذیرایی", sceneId: "living" }
+          ]
         },
         bedroom2: {
           title: "اتاق خواب ۲",
           type: "equirectangular",
-          panorama: "assets/360/scene-4.jpg"
+          panorama: "assets/360/scene-4.jpg",
+          hotSpots: [
+            { pitch: -5, yaw: -15, type: "scene", text: "بازگشت به سالن پذیرایی", sceneId: "living" },
+            { pitch: -5, yaw: 115, type: "scene", text: "ورود به مستر و سرویس", sceneId: "master" }
+          ]
         },
         master: {
           title: "مستر و سرویس",
           type: "equirectangular",
-          panorama: "assets/360/scene-5.jpg"
+          panorama: "assets/360/scene-5.jpg",
+          hotSpots: [
+            { pitch: -5, yaw: -140, type: "scene", text: "بازگشت به اتاق خواب ۲", sceneId: "bedroom2" },
+            { pitch: -4, yaw: 10, type: "scene", text: "بازگشت به سالن پذیرایی", sceneId: "living" }
+          ]
         }
       }
+    });
+
+    viewer.on("scenechange", (sceneId) => {
+      sceneButtons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.scene === sceneId);
+      });
     });
 
     sceneButtons.forEach((btn) => {
