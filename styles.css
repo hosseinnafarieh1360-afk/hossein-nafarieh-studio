@@ -2,33 +2,33 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut ambient glow blobs and nested card frames; led with interactive Hairline studio frames beside live showreel */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Darkroom OKLCH Neutral & Amber Safelight Ramp */
-  --color-paper: oklch(12.5% 0.008 55);
-  --color-paper-2: oklch(16% 0.009 55);
-  --color-paper-3: oklch(20.5% 0.01 55);
-  --color-paper-foot: oklch(10.5% 0.007 55);
-  --color-ink: oklch(93% 0.012 78);
-  --color-ink-2: oklch(80% 0.012 75);
-  --color-muted: oklch(64% 0.012 65);
-  --color-rule: oklch(92% 0.01 75 / 0.11);
-  --color-rule-strong: oklch(76% 0.14 68 / 0.42);
-  --color-accent: oklch(76% 0.14 68);
-  --color-accent-hover: oklch(81% 0.14 68);
-  --color-accent-ink: oklch(13% 0.01 55);
-  --color-accent-soft: oklch(76% 0.14 68 / 0.12);
-  --color-focus: oklch(78% 0.15 68);
-  --color-backdrop: oklch(6% 0.005 55 / 0.86);
-  --color-scrim-top: oklch(12.5% 0.008 55 / 0.9);
-  --color-scrim-clear: oklch(12.5% 0.008 55 / 0);
+  /* Warm Ivory-Stone Editorial Palette */
+  --color-paper: oklch(97.5% 0.006 80);
+  --color-paper-2: oklch(94.5% 0.008 78);
+  --color-paper-3: oklch(99.2% 0.003 80);
+  --color-paper-foot: oklch(92.5% 0.01 75);
+  --color-ink: oklch(18% 0.014 55);
+  --color-ink-2: oklch(34% 0.014 55);
+  --color-muted: oklch(50% 0.012 60);
+  --color-rule: oklch(20% 0.012 55 / 0.11);
+  --color-rule-strong: oklch(56% 0.14 55 / 0.42);
+  --color-accent: oklch(56% 0.15 52);
+  --color-accent-hover: oklch(49% 0.15 52);
+  --color-accent-ink: oklch(99% 0.004 80);
+  --color-accent-soft: oklch(56% 0.15 52 / 0.1);
+  --color-focus: oklch(54% 0.16 52);
+  --color-backdrop: oklch(15% 0.01 55 / 0.72);
+  --color-scrim-top: oklch(97.5% 0.006 80 / 0.9);
+  --color-scrim-clear: oklch(97.5% 0.006 80 / 0);
 
   /* Hairline Isometric Figure Palette */
-  --hairline-plate: var(--color-paper-2);
+  --hairline-plate: var(--color-paper-3);
   --hairline-hi: var(--color-accent);
-  --hairline-edge: var(--color-ink-2);
-  --hairline-mid: oklch(48% 0.012 60);
-  --hairline-lo: oklch(29% 0.01 55);
+  --hairline-edge: var(--color-ink);
+  --hairline-mid: oklch(58% 0.012 60);
+  --hairline-lo: oklch(82% 0.01 70);
   --hairline-stroke: 1.05;
 
   /* Typography */
