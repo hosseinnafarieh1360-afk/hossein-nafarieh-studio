@@ -1525,10 +1525,21 @@ textarea {
 
 .preview-dialog.is-reel-modal {
   width: min(92vw, 420px);
+  height: min(88dvh, 740px);
+}
+
+.preview-dialog.is-reel-modal[open] .dialog-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-md);
 }
 
 .preview-dialog.is-reel-modal .dialog-stage {
-  aspect-ratio: 9 / 16;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin-bottom: 0;
 }
 
 .preview-dialog::backdrop {
