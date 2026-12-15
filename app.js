@@ -246,6 +246,9 @@
     }
 
     cards.forEach((card, i) => {
+      card.addEventListener("mouseenter", () => {
+        if (i !== activeIdx) setCoverflow(i);
+      });
       card.addEventListener("click", () => {
         if (i !== activeIdx) setCoverflow(i);
       });
@@ -256,7 +259,24 @@
 
     let swipeStartX = 0;
     const stage = cfWrap.querySelector(".coverflow-stage");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (stage) {
+      stage.addEventListener("pointermove", (e) => {
+        if (prefersReduced) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const centerCard = cards[activeIdx];
+        if (centerCard) {
+          centerCard.style.transform = `translateX(0px) scale(1) rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
+        }
+      });
+      stage.addEventListener("pointerleave", () => {
+        const centerCard = cards[activeIdx];
+        if (centerCard) {
+          centerCard.style.transform = "translateX(0px) scale(1)";
+        }
+      });
       stage.addEventListener("pointerdown", (e) => {
         swipeStartX = e.clientX;
       });
