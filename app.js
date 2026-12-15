@@ -152,12 +152,27 @@
     });
   });
 
+  // Live iframe modal (Instagram Reels & Websites) — locked backdrop until close button
+  document.querySelectorAll("[data-modal-iframe]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (!previewDialog || !dialogTitle || !dialogDesc || !dialogStage) return;
+      const url = trigger.dataset.modalIframe;
+      const kind = trigger.dataset.modalKind || "website";
+      previewDialog.classList.toggle("is-reel-modal", kind === "reel");
+      dialogTitle.textContent = trigger.dataset.modalTitle || "پیش‌نمایش";
+      dialogDesc.textContent = "";
+      dialogStage.innerHTML = `<iframe src="${url}" title="${dialogTitle.textContent}" allowfullscreen></iframe>`;
+      previewDialog.showModal();
+    });
+  });
+
   if (closeDialogBtn && previewDialog) {
-    closeDialogBtn.addEventListener("click", () => previewDialog.close());
-    previewDialog.addEventListener("click", (event) => {
-      if (event.target === previewDialog) {
-        previewDialog.close();
-      }
+    closeDialogBtn.addEventListener("click", () => {
+      previewDialog.close();
+      if (dialogStage) dialogStage.innerHTML = "";
+    });
+    previewDialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
     });
   }
 
