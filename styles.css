@@ -546,7 +546,15 @@ textarea {
 
 .section-header {
   max-width: 68ch;
+  margin-inline: auto;
   margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.section-subtitle {
+  margin: 0 auto;
+  color: var(--color-ink-2);
+  max-width: 62ch;
 }
 
 .section-kicker {
@@ -1206,6 +1214,13 @@ textarea {
 .consult-box-standalone {
   max-width: 680px;
   margin-inline: auto;
+}
+
+.consult-box-standalone h3 {
+  text-align: center;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
 }
 
 .contact-single {
