@@ -245,10 +245,15 @@
       }
     }
 
+    let hoverTimer;
     cards.forEach((card, i) => {
       card.addEventListener("mouseenter", () => {
-        if (i !== activeIdx) setCoverflow(i);
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          if (i !== activeIdx) setCoverflow(i);
+        }, 160);
       });
+      card.addEventListener("mouseleave", () => clearTimeout(hoverTimer));
       card.addEventListener("click", () => {
         if (i !== activeIdx) setCoverflow(i);
       });
@@ -268,7 +273,7 @@
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
         const centerCard = cards[activeIdx];
         if (centerCard) {
-          centerCard.style.transform = `translateX(0px) scale(1) rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
+          centerCard.style.transform = `translateX(0px) scale(1) rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
         }
       });
       stage.addEventListener("pointerleave", () => {
