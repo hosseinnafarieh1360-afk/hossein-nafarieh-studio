@@ -158,7 +158,7 @@
       if (!previewDialog || !dialogTitle || !dialogDesc || !dialogStage) return;
       const url = trigger.dataset.modalIframe;
       const kind = trigger.dataset.modalKind || "website";
-      previewDialog.classList.toggle("is-reel-modal", kind === "reel");
+      previewDialog.classList.toggle("is-reel-modal", kind === "reel" || kind === "website");
       dialogTitle.textContent = trigger.dataset.modalTitle || "پیش‌نمایش";
       dialogDesc.textContent = "";
       dialogStage.innerHTML = `<iframe src="${url}" title="${dialogTitle.textContent}" allowfullscreen></iframe>`;
@@ -214,11 +214,13 @@
   // Consultation message builder
   function buildConsultMessage() {
     const name = (document.getElementById("clientName")?.value || "").trim();
+    const phone = (document.getElementById("clientPhone")?.value || "").trim();
     const service = document.getElementById("serviceType")?.value || "";
     const note = (document.getElementById("projectNote")?.value || "").trim();
     const parts = [
       "سلام استودیو حسین نفریه،",
-      name ? `نام / مجموعه: ${name}` : "",
+      name ? `نام و نام خانوادگی: ${name}` : "",
+      phone ? `شماره تماس: ${phone}` : "",
       service ? `خدمت مورد نیاز: ${service}` : "",
       note ? `توضیحات: ${note}` : ""
     ].filter(Boolean);
