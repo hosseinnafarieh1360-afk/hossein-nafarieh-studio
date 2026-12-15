@@ -749,10 +749,49 @@ textarea {
   gap: var(--space-lg);
 }
 
-.grid-reels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg);
+.grid-reels,
+.grid-web-mobile {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-block: var(--space-md);
+  padding-inline: var(--space-sm);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.grid-reels::-webkit-scrollbar,
+.grid-web-mobile::-webkit-scrollbar {
+  display: none;
+}
+
+.grid-reels.is-dragging,
+.grid-web-mobile.is-dragging {
+  cursor: grabbing;
+}
+
+.grid-reels > .reel-card,
+.grid-web-mobile > .web-mobile-card {
+  flex: 0 0 250px;
+  scroll-snap-align: start;
+  position: relative;
+  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.grid-reels > .reel-card:not(:first-child),
+.grid-web-mobile > .web-mobile-card:not(:first-child) {
+  margin-inline-start: -24px;
+}
+
+.grid-reels > .reel-card:hover,
+.grid-web-mobile > .web-mobile-card:hover {
+  z-index: 10;
+  transform: translateY(-6px);
+  border-color: var(--color-accent);
 }
 
 .work-card,
@@ -874,12 +913,6 @@ textarea {
 }
 
 /* 4-Column Mobile Website Previews (9:16 edge-to-edge, no scrollbars) */
-.grid-web-mobile {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
 .web-mobile-card {
   position: relative;
   aspect-ratio: 9 / 16;
@@ -887,12 +920,6 @@ textarea {
   border: 1px solid var(--color-rule);
   background-color: var(--color-paper-3);
   overflow: hidden;
-  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-}
-
-.web-mobile-card:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
 }
 
 .web-mobile-card iframe {
@@ -1468,9 +1495,7 @@ textarea {
     display: flex;
     flex-direction: column;
   }
-  .grid-3,
-  .grid-reels,
-  .grid-web-mobile {
+  .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .infra-grid {
@@ -1485,8 +1510,6 @@ textarea {
   .services-grid,
   .grid-3,
   .grid-2,
-  .grid-reels,
-  .grid-web-mobile,
   .infra-grid,
   .timeline-pills,
   .social-grid,
